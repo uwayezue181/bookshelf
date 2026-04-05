@@ -3,62 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Digital Bookshelf</title>
-    <!-- Linking the CSS file -->
-    <link rel="stylesheet" href="style.css">
+    <title>The Archive | My Bookshelf</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+    <nav class="navbar">
+        <div class="nav-logo">THE ARCHIVE</div>
+        <div class="nav-links">
+            <span class="book-count-badge">Books: <span id="count">0</span></span>
+            <a href="#">Home</a>
+        </div>
+    </nav>
+
     <div class="container">
         <header>
-            <h1>Digital Bookshelf</h1>
-            <p>A curated collection of things I've read and loved.</p>
+            <h1>The Archive</h1>
+            <p>A curated collection of media and thoughts.</p>
+            
+            <!-- FEATURE: Working Search Bar -->
+            <div class="search-container">
+                <input type="text" id="searchInput" onkeyup="filterBooks()" placeholder="Search by title...">
+            </div>
         </header>
 
-        <main class="bookshelf">
-            
+        <main class="bookshelf" id="bookshelf">
             <!-- Book 1 -->
-            <article class="book-card">
-                <div class="book-cover" style="background: #fab1a0;">📚</div>
+            <article class="book-card" onclick="openModal('Meditations', 'Marcus Aurelius', 'This is a personal collection of thoughts by the Roman Emperor. It’s one of the best books on staying resilient and calm.', 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=800')">
+                <div class="book-cover">
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=800" alt="Cover">
+                </div>
                 <div class="book-info">
                     <span class="tag">Philosophy</span>
                     <h2 class="book-title">Meditations</h2>
-                    <p class="book-review">A timeless guide on staying calm and focused when the world feels chaotic.</p>
+                    <p class="book-review">Essential reading for a calm mind.</p>
                 </div>
             </article>
 
             <!-- Book 2 -->
-            <article class="book-card">
-                <div class="book-cover" style="background: #74b9ff;">💻</div>
+            <article class="book-card" onclick="openModal('Clean Code', 'Robert Martin', 'A classic for programmers. It explains how to write code that is clean, readable, and easy to maintain over time.', 'https://images.unsplash.com/photo-1516116216624-53e697fedbea?q=80&w=800')">
+                <div class="book-cover">
+                    <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?q=80&w=800" alt="Cover">
+                </div>
                 <div class="book-info">
                     <span class="tag">Tech</span>
                     <h2 class="book-title">Clean Code</h2>
-                    <p class="book-review">Changed how I think about writing programs for people, not just machines.</p>
+                    <p class="book-review">Writing better programs for humans.</p>
                 </div>
             </article>
 
             <!-- Book 3 -->
-            <article class="book-card">
-                <div class="book-cover" style="background: #a29bfe;">🌌</div>
+            <article class="book-card" onclick="openModal('Project Hail Mary', 'Andy Weir', 'An amazing sci-fi story about an astronaut who wakes up with amnesia and has to save humanity using science and math.', 'https://images.unsplash.com/photo-1614728263952-84ea256f9679?q=80&w=800')">
+                <div class="book-cover">
+                    <img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?q=80&w=800" alt="Cover">
+                </div>
                 <div class="book-info">
                     <span class="tag">Fiction</span>
                     <h2 class="book-title">Project Hail Mary</h2>
-                    <p class="book-review">An incredible sci-fi story about problem-solving and friendship in space.</p>
+                    <p class="book-review">Incredible problem-solving in space.</p>
                 </div>
             </article>
-
-            <!-- Book 4 -->
-            <article class="book-card">
-                <div class="book-cover" style="background: #ffeaa7;">🎨</div>
-                <div class="book-info">
-                    <span class="tag">Design</span>
-                    <h2 class="book-title">Steal Like an Artist</h2>
-                    <p class="book-review">A short, inspiring book that helped me realize creativity is for everyone.</p>
-                </div>
-            </article>
-
         </main>
     </div>
 
+    <footer>
+        <p>&copy; 2024 The Archive • Built with passion for Hack Club</p>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <img id="modalImg" src="" alt="Cover">
+                <div class="modal-text">
+                    <h2 id="modalTitle"></h2>
+                    <h4 id="modalAuthor" style="color: #94a3b8; margin-top: -10px;"></h4>
+                    <p id="modalDesc"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FUNCTION 1: Search Filtering
+        function filterBooks() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('book-card');
+            
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].querySelector('.book-title').innerText.toLowerCase();
+                if (title.includes(input)) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        // FUNCTION 2: Open/Close Modal
+        function openModal(title, author, desc, img) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalAuthor').innerText = "By " + author;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('modalImg').src = img;
+            document.getElementById('bookModal').style.display = "flex";
+        }
+        function closeModal() {
+            document.getElementById('bookModal').style.display = "none";
+        }
+
+        // FUNCTION 3: Update Counter
+        window.onload = function() {
+            let count = document.getElementsByClassName('book-card').length;
+            document.getElementById('count').innerText = count;
+        }
+    </script>
 </body>
 </html>
